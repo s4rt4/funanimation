@@ -1,0 +1,107 @@
+/* style.css (replace) */
+:root{
+  --bg: #000;
+  --max-width: 1100px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:#fff;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  padding:24px;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* each row (vehicle) */
+.vehicle{
+  position:relative;
+  height:160px;          /* ruang untuk track + gambar + controls */
+  overflow:visible;
+}
+
+/* track (full width line) */
+.track{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:38px;           /* jarak dari bawah agar kontrol tidak tertutup */
+  height:6px;
+  border-radius:999px;
+  opacity:0.9;
+  background:#333;       /* default, JS akan set warna sesuai data-color */
+  transition: box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+/* active track (glow). exact box-shadow is set from JS to match color */
+.track.active-track{
+  opacity:1;
+}
+
+/* moving container for the car (this is moved horizontally by JS) */
+.car{
+  position:absolute;
+  bottom:52px;           /* naikkan sedikit di atas track */
+  left:0;
+  width:120px;           /* ukuran svg */
+  transform-origin:center;
+  transition: transform 0.12s linear;
+  will-change: left, transform;
+}
+
+/* inner wrapper — apply vibration animation to this element */
+.car-inner img{
+  display:block;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* controls (Play/Stop) placed bottom-right of the row */
+.controls {
+  position: absolute;
+  top: -16px;     /* sejajar dengan lintasan */
+  right: -130px;  /* geser ke kanan lintasan */
+  display: flex;  /* sejajar horizontal */
+  gap: 10px;      /* jarak antar tombol */
+}
+
+.controls button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+/* vibration animation (small up/down) applied to .car-inner */
+@keyframes vibrate {
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-2px); }
+  50%  { transform: translateY(0); }
+  75%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+.car-inner.vibrating{
+  animation: vibrate 0.18s infinite;
+}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .car { width:90px; bottom:56px; }
+  .vehicle { height:140px; }
+}
